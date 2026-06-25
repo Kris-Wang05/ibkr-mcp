@@ -17,6 +17,55 @@ python tests/test_risk.py       # 7 risk-engine tests
 python tests/test_session.py    # 6 session/safety-flow tests
 ```
 
+<details>
+<summary><b>Sample run</b> — the safety flow and a risk-blocked order (click to expand)</summary>
+
+```text
+=== 5. Preview BUY 50 NVDA (risk check) ===
+{
+  "symbol": "NVDA", "action": "BUY", "quantity": 50, "order_type": "MKT",
+  "reference_price": 167.95, "estimated_notional": 8397.5,
+  "risk": { "approved": true, "reasons": [] },
+  "trading_enabled": true,
+  "confirmation_token": "d2bfa616602b",
+  "token_expires_in_seconds": 120,
+  "next_step": "Call place_order('d2bfa616602b') to submit."
+}
+
+=== 6. Place order via confirmation token ===
+{
+  "order_id": "1000", "symbol": "NVDA", "action": "BUY", "quantity": 50,
+  "status": "FILLED", "filled_quantity": 50, "avg_fill_price": 167.36,
+  "message": "Filled."
+}
+
+=== 9. Preview BUY 400 TSLA -- expect REJECT (over notional cap) ===
+{
+  "symbol": "TSLA", "action": "BUY", "quantity": 400,
+  "estimated_notional": 99748.0,
+  "risk": {
+    "approved": false,
+    "reasons": [
+      "Order notional $99,748 exceeds per-order cap $20,000.",
+      "Resulting position notional $99,748 exceeds position cap $60,000."
+    ]
+  },
+  "confirmation_token": null,
+  "next_step": "Order REJECTED by risk checks; not placeable."
+}
+
+=== 10. place_order with a bogus token -> guarded ===
+{ "blocked": "Unknown or already-used confirmation token. Call preview_order first." }
+```
+
+</details>
+
+> **On the backends.** The live `ib_async` backend (`broker/ibkr.py`) is fully
+> implemented; the server simply defaults to the offline simulator so the project
+> is reviewable with zero setup. Pointing it at a real IBKR **paper** account is a
+> two-env-var change (`IBKR_BACKEND=ib`, `IBKR_TRADING_ENABLED=true`) — see
+> [Against a real (paper) IBKR account](#against-a-real-paper-ibkr-account).
+
 ## Why this design
 
 Letting an LLM place trades is the interesting, dangerous part. Three decisions
