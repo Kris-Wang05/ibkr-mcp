@@ -1,5 +1,7 @@
 # ibkr-mcp — an LLM-driven trading agent for Interactive Brokers
 
+[![CI](https://github.com/Kris-Wang05/ibkr-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Kris-Wang05/ibkr-mcp/actions/workflows/ci.yml)
+
 A [Model Context Protocol](https://modelcontextprotocol.io) server that exposes
 an Interactive Brokers account — account data, market data, and order entry — as
 a set of tools an LLM agent (Claude Desktop, Claude Code, any MCP client) can

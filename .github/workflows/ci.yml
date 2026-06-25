@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # The risk engine, session and mock backend are pure stdlib, so the
+      # test-suite runs with no dependencies installed.
+      - name: Run risk-engine tests
+        run: python tests/test_risk.py
+
+      - name: Run session / safety-flow tests
+        run: python tests/test_session.py
+
+      - name: Smoke-test the offline demo
+        run: python examples/demo_cli.py
