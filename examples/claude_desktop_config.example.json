@@ -1,0 +1,16 @@
+{
+  "//": "Add this to claude_desktop_config.json (Claude Desktop) or your Claude Code MCP config. Replace the cwd path with where you cloned this repo. Defaults are mock + read-only; flip the env vars to go live against a paper Gateway.",
+  "mcpServers": {
+    "ibkr": {
+      "command": "python",
+      "args": ["-m", "ibkr_mcp.server"],
+      "cwd": "C:/Users/Lenovo/Desktop/股票筛选脚本/ibkr-mcp",
+      "env": {
+        "IBKR_BACKEND": "mock",
+        "IBKR_TRADING_ENABLED": "true",
+        "IBKR_MAX_ORDER_NOTIONAL": "20000",
+        "IBKR_SYMBOL_WHITELIST": "AAPL,MSFT,NVDA,SOFI,TSLA"
+      }
+    }
+  }
+}

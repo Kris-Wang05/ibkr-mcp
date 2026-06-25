@@ -1,0 +1,9 @@
+# Core MCP server runtime (needed to run python -m ibkr_mcp.server)
+mcp[cli]>=1.2.0
+
+# Live Interactive Brokers backend (only needed when IBKR_BACKEND=ib).
+# ib_async is the maintained successor to the now-unmaintained ib_insync.
+ib_async>=1.0.0
+
+# The mock backend, risk engine, session logic and tests use only the Python
+# standard library -- no third-party deps required for the offline demo.

@@ -1,0 +1,23 @@
+[project]
+name = "ibkr-mcp"
+version = "0.1.0"
+description = "MCP server exposing Interactive Brokers account, market-data and order tools to an LLM agent, with a pre-trade risk engine and a confirm-before-trade safety flow."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "mcp[cli]>=1.2.0",
+]
+
+[project.optional-dependencies]
+live = ["ib_async>=1.0.0"]
+
+[project.scripts]
+ibkr-mcp = "ibkr_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ibkr_mcp"]
